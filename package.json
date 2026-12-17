@@ -1,13 +1,26 @@
 {
-  "name": "huchita",
-  "version": "1.0.0",
+  "name": "huchita-demo-react",
   "private": true,
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "build": "tsc -p tsconfig.json && node copy-assets.mjs",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "build": "tsc --noEmit && vite build --base ./",
+    "test": "node tests/entry.test.mjs",
+    "dev": "vite",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "typescript": "5.9.3"
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.4"
+  },
+  "description": "Demo frontend de presupuesto y huchas ficticias",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
   }
 }
