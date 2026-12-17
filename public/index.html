@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Huchita · Presupuesto mensual</title>
+<link rel="stylesheet" href="./styles.css"></head>
+<body><main class="shell">
+<header class="head"><span class="badge" id="mode"></span><a id="back" href="../index.html#proyectos" hidden>Volver al portfolio</a><label class="month">Mes<input id="month" type="month"></label></header>
+<section class="hero" aria-labelledby="title"><div><h1 id="title">Huchita</h1></div><div id="marginbox"><span>Margen sin repartir</span><br><strong id="margin">0 €</strong><p id="marginnote" class="quiet"></p></div></section>
+<div class="layout"><details class="panel budget" id="budget"><summary>Mi presupuesto</summary><section class="totals" aria-label="Resumen del mes"><div>Ingresos<output id="tin"></output></div><div>Gastos fijos<output id="tfixed"></output></div><div class="total-punctual">Gastos puntuales<output id="tpunctual"></output></div><div class="after-expenses">Después de gastos<output id="tafter"></output></div><div>A las huchas<output id="tjar"></output></div><div>Para gastar<output id="tfree"></output></div></section>
+<div class="formline"><label>Ingresos (€)<input id="income" inputmode="decimal" maxlength="24" autocomplete="off"></label><label>Reserva para gastar (€)<input id="free" inputmode="decimal" maxlength="24" autocomplete="off"></label></div>
+<form id="billform" class="billform">
+<div class="bill-fields">
+<div class="field bill-type"><label for="billtype">Tipo de gasto</label><select id="billtype" name="billtype"><option value="fixed">Fijo</option><option value="punctual">Puntual</option></select></div>
+<div class="field bill-name"><label for="billname">Concepto del gasto</label><input id="billname" name="billname" type="text" inputmode="text" autocomplete="off" autocapitalize="sentences" maxlength="45" placeholder="Ej.: Luz o bolso de Prada" required></div>
+<div class="field bill-total"><label for="billvalue">Importe total (€)</label><input id="billvalue" name="billvalue" type="text" maxlength="24" inputmode="decimal" autocomplete="off" placeholder="0,00" required></div>
+</div>
+<label class="split-choice"><input type="checkbox" id="split-bill" aria-controls="split-fields"> Fraccionar en cuotas mensuales</label>
+<div id="split-fields" hidden>
+<label for="split-months">Número de meses</label><input id="split-months" type="number" inputmode="numeric" min="2" max="60" step="1" value="3">
+<p class="quiet split-hint" id="split-start"></p>
+<p class="quiet split-hint" id="split-summary" aria-live="polite"></p>
+<ol id="split-preview" class="split-preview" tabindex="0" aria-label="Importe de cada cuota por mes"></ol>
+</div>
+<button type="submit" class="strong add-expense">Añadir gasto</button><p class="status bill-feedback" id="bill-feedback" role="status"></p>
+</form>
+<ul class="bills" id="bills"></ul><p class="quiet" id="nobills">Todavía no hay pagos anotados.</p><section class="budget-charts" aria-labelledby="charts-title">
+  <h2 id="charts-title">Tu presupuesto en gráficos</h2>
+  <div class="chart-grid">
+    <section class="chart-card" aria-labelledby="chart-breakdown-title">
+      <h3 id="chart-breakdown-title">Gastos por concepto</h3>
+      <p>En qué se va el dinero este mes.</p>
+      <div id="chart-breakdown"></div>
+    </section>
+    <section class="chart-card" aria-labelledby="chart-history-title">
+      <h3 id="chart-history-title">Evolución mensual</h3>
+      <p>Los tres últimos meses, en la misma escala.</p>
+      <div id="chart-history"></div>
+    </section>
+  </div>
+</section></details>
+<section class="panel huchas"><header class="sectionhead"><h2>Tus huchas</h2><button class="strong" id="openjar" type="button">Nueva hucha</button></header><div class="shelf" id="jars"></div></section></div>
+<dialog id="newjar" aria-labelledby="newtitle"><form id="jarform" class="newform"><h2 id="newtitle">Nueva hucha</h2><div class="formline"><label>Nombre de la nueva hucha<input id="jarname" maxlength="40" placeholder="Tu próximo plan" required></label><label>Meta (€), opcional<input id="jargoal" maxlength="24" inputmode="decimal"></label></div><div class="tokens" aria-label="Sugerencias"><button type="button" data-name="Viaje a Japón">Viaje a Japón</button><button type="button" data-name="Colchón">Colchón</button><button type="button" data-name="Un capricho">Un capricho</button></div><div class="formline"><label>Esmalte<select id="jarcolor"><option value="rose">Rosa empolvado</option><option value="sage">Verde salvia</option><option value="ivory">Marfil y miel</option></select></label></div><div class="actions"><button type="button" data-close="newjar">Cancelar</button><button class="strong">Crear hucha</button></div></form></dialog>
+<footer class="foot"><p id="status" class="status" role="status"></p><div class="footline"><small id="privacy"></small><button id="sound" type="button" aria-pressed="false">Sonido: no</button></div></footer></main>
+<dialog id="deposit" aria-labelledby="dtitle"><form id="depositform"><h2 id="dtitle"></h2><p id="available" class="quiet"></p><label>¿Cuánto quieres aportar? (€)<input id="depvalue" inputmode="decimal" maxlength="24" required></label><p id="derr" class="status error" role="alert"></p><div class="actions"><button type="button" data-close="deposit">Cancelar</button><button class="strong">Meter moneda</button></div></form></dialog>
+<dialog id="edit" aria-labelledby="edtitle"><form id="editform"><h2 id="edtitle">Editar hucha</h2><label>Nombre<input id="editname" required maxlength="40"></label><label>Meta (€), opcional<input id="editgoal" inputmode="decimal" maxlength="24"></label><label>Esmalte<select id="editcolor"><option value="rose">Rosa empolvado</option><option value="sage">Verde salvia</option><option value="ivory">Marfil y miel</option></select></label><div class="actions"><button type="button" data-close="edit">Cancelar</button><button class="strong">Guardar</button></div></form></dialog>
+<script type="module" src="./app.mjs"></script>
+</body></html>
