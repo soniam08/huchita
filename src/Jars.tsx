@@ -5,7 +5,7 @@ import type {Jar,JarColor,Months} from "./types.mjs";
 
 type DialogState={kind:"new"}|{kind:"edit"|"deposit";jar:Jar};
 type JarInput=Pick<Jar,"name"|"goal"|"color">;
-export function Jars({jars,months,margin,onSave,onDeposit,playing}:{jars:Jar[];months:Months;margin:number;onSave:(input:JarInput,id?:string)=>void;onDeposit:(jar:Jar,cents:number)=>void;playing:string|null}){
+export function Jars({jars,months,margin,onSave,onDeposit,playing}:{jars:Jar[];months:Months;margin:number;onSave:(input:JarInput,id?:string)=>string;onDeposit:(jar:Jar,cents:number)=>void;playing:string|null}){
  const [dialog,setDialog]=useState<DialogState|null>(null),focusRef=useRef<string|null>(null),buttons=useRef(new Map<string,HTMLButtonElement>());
  useEffect(()=>{if(!dialog&&focusRef.current){buttons.current.get(focusRef.current)?.focus();focusRef.current=null;}},[dialog,jars]);
  return <>
@@ -22,7 +22,7 @@ export function Jars({jars,months,margin,onSave,onDeposit,playing}:{jars:Jar[];m
    }):<p className="quiet empty">Crea tu primera hucha.</p>}</div>
   </section>
   {dialog&&(dialog.kind==="deposit"?<DepositDialog jar={dialog.jar} margin={margin} close={()=>setDialog(null)} onSubmit={cents=>{focusRef.current=dialog.jar.id;onDeposit(dialog.jar,cents);setDialog(null);}}/>:
-  <JarDialog jar={dialog.kind==="edit"?dialog.jar:undefined} close={()=>setDialog(null)} onSubmit={input=>{const jar=dialog.kind==="edit"?dialog.jar:undefined;if(jar)focusRef.current=jar.id;onSave(input,jar?.id);setDialog(null);}}/>)}
+  <JarDialog jar={dialog.kind==="edit"?dialog.jar:undefined} close={()=>setDialog(null)} onSubmit={input=>{const jar=dialog.kind==="edit"?dialog.jar:undefined;focusRef.current=onSave(input,jar?.id);setDialog(null);}}/>)}
  </>;
 }
 function Modal({id,title,close,children}:{id:string;title:string;close:()=>void;children:ReactNode}){
